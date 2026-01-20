@@ -1,3 +1,0 @@
-Some of our New Hospital Programme (NHP) products use parameters and results from specific model runs. For example, the [Compare NHP Activity Mitigation Predictions](https://github.com/The-Strategy-Unit/nhp_mitigator_comparisons_app) app and [output reports repository](https://github.com/The-Strategy-Unit/nhp_output_reports). We give these special runs a 'run stage' tag to flag them for use.
-
-This wiki contains information about these tags and how to perform the tagging process.
