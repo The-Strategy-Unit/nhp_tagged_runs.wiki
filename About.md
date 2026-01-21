@@ -1,15 +1,20 @@
-> [!IMPORTANT]
+> [!CAUTION]
 > This wiki is in development.
+> It's incomplete and content may change without notice.
+> Contact the Data Science team members named in the CODEONWERS file for details.
 
 # Purpose
 
-Some of our New Hospital Programme (NHP) products use parameters and results from specific model scenarios. In particular, the [output reports repository](https://github.com/The-Strategy-Unit/nhp_output_reports), but also in tools like the [Compare NHP Activity Mitigation Predictions](https://github.com/The-Strategy-Unit/nhp_mitigator_comparisons_app) app. We label these special scenarios with a 'run stage' tag to flag them for use.
+Some of our New Hospital Programme (NHP) products use parameters and results from specific model scenarios.
+In particular, the [output reports repository](https://github.com/The-Strategy-Unit/nhp_output_reports), but also in tools like the [Compare NHP Activity Mitigation Predictions](https://github.com/The-Strategy-Unit/nhp_mitigator_comparisons_app) app.
+We label these special scenarios with a 'run stage' tag to flag them for use.
 
 This wiki contains information about these tags and how to perform the tagging process.
 
 # Tag set
 
-Tags are in the format 'nhp_final_ndg2'. This identifies a scenario whose results are to be used in a 'final' outputs report, where the scheme selected non-demographic variant (NDG) 2 from the available parameters.
+Tags are in the format 'nhp_final_ndg2'.
+This identifies a scenario whose results are to be used in a 'final' outputs report, where the scheme selected non-demographic variant (NDG) 2 from the available parameters.
 
 > [!NOTE]
 > More tags may be added or retired in future and this wiki may not reflect the current state.
@@ -33,23 +38,31 @@ Optional tags include:
 * initial_ndg* (schemes' first-recognised runs)
 * intermediate_ndg* (scenarios tagged as a 'savepoint' for reference, but not used in reporting)
 
-Every scheme should eventually have scenarios labelled with the main tags (or retired tags). Optional tags should be considered ephemeral and are mainly used for ad hoc work.
+Every scheme should eventually have scenarios labelled with the main tags (or retired tags).
+Optional tags should be considered ephemeral and are mainly used for ad hoc work.
 
 # Storage
 
 ## Location
 
-Currently, we store a lookup table of these tagged scenarios in [Azure Table Storage](https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview) (ATS). There's one row ('entity' in ATS parlance) per tagged scenario. Columns contain some useful metadata, like scenario name, create datetime, the run stage and the path to where the results blobs can be downloaded from. It also has columns for site codes split by activity type, which is important for filtering results data when reporting.
+Currently, we store a lookup table of these tagged scenarios in [Azure Table Storage](https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview) (ATS).
+There's one row ('entity' in ATS parlance) per tagged scenario.
+Columns contain some useful metadata, like scenario name, create datetime, the run stage and the path to where the results blobs can be downloaded from.
+It also has columns for site codes split by activity type, which is important for filtering results data when reporting.
 
 > [!NOTE]
 > The active ATS lookup table of tagged runs contains only scenarios that have a tag. In future, [we may switch](https://github.com/The-Strategy-Unit/nhp_planning/issues/478) to a table that contains _all_ scenarios in our results container.
 
-Originally, we tagged scenario results files directly in the Azure blob container. This was not optimal, given the chance for error and the need to tag multiple files, given we have older-style zipped results files _and_ newer-style results directories. An ATS table lets us handle tagging in one location only.
+Originally, we tagged scenario results files directly in the Azure blob container.
+This was not optimal, given the chance for error and the need to tag multiple files, given we have older-style zipped results files _and_ newer-style results directories.
+An ATS table lets us handle tagging in one location only.
 
 > [!NOTE]
-> At time of writing, the ATS table is the canonical source for tags. Active and new products should consult the table. Some older products may still contain code that consults results-file metadata directly (nhp_output_adhocs, for example).
+> At time of writing, the ATS table is the canonical source for tags. Active and new products should consult the table. 
+> Some older products may still contain code that consults results-file metadata directly (nhp_output_adhocs, for example).
 
-ATS lookups are faster than crawling all the scenario results files for metadata. Queries can also be run on the server-side. Reading an ATS table also limits the number of requests we need to make to Azure.
+ATS lookups are faster than crawling all the scenario results files for metadata.
+Queries can also be run on the server-side. Reading an ATS table also limits the number of requests we need to make to Azure.
 
 ## Dictionary
 
@@ -70,7 +83,8 @@ Each ATS table entity (row) is a scenario. Columns are:
 
 ## Deployed table
 
-This repository, nhp_tagged_runs, contains a document that, when rendered on schedule, grabs a snapshot of the ATS table and presents it in [a deployed interactive lookup table](https://connect.strategyunitwm.nhs.uk/nhp/tagged_runs/) (login required). Note that this:
+This repository, nhp_tagged_runs, contains a document that, when rendered on schedule, grabs a snapshot of the ATS table and presents it in [a deployed interactive lookup table](https://connect.strategyunitwm.nhs.uk/nhp/tagged_runs/) (login/permissions required).
+Note that this:
 
 * is intended primarily as a lookup tool for the Data Science team
 * may not reflect the current up-to-the-moment 'truth'
@@ -81,7 +95,8 @@ The table contains a link to the outputs app for each scenario so you can see vi
 
 ## Azure
 
-If authorised and logged in, developers can view the ATS lookup table directly through the web interface or Microsoft Azure Storage Explorer. You can also work programmatically with the table via the [Azure Tables client library](https://learn.microsoft.com/en-us/python/api/overview/azure/data-tables-readme?view=azure-python) in Python, or [httr2](https://httr2.r-lib.org/) in R to query the table API (there is no dedicated ATS package for R).
+If authorised and logged in, developers can view the ATS lookup table directly through the web interface or Microsoft Azure Storage Explorer.
+You can also work programmatically with the table via the [Azure Tables client library](https://learn.microsoft.com/en-us/python/api/overview/azure/data-tables-readme?view=azure-python) in Python, or [httr2](https://httr2.r-lib.org/) in R to query the table API (there is no dedicated ATS package for R).
 
 > [!NOTE]
 > Please ask a member of the Data Science team for the location and name of this table, if you are authorised to access it.
