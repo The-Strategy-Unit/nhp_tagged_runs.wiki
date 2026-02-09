@@ -1,5 +1,5 @@
 >[!CAUTION]
->This guidance is brief and under construction. The existing ATS table (referred to below) contains_only_ tagged runs, but this isn't optimal. We plan [to develop an Azure Table Storage table for _all_ model runs](https://github.com/The-Strategy-Unit/nhp_planning/issues/478), featuring columns that will flag run-stage and sites.
+>This guidance is brief and under construction. The existing ATS table (referred to below) contains _only_ tagged runs, but this isn't optimal. We plan [to develop an Azure Table Storage table for _all_ model runs](https://github.com/The-Strategy-Unit/nhp_planning/issues/478), featuring columns that will flag run-stage and sites. We also plan to add run-stage and site metadata to entities in that table through a terminal user interface (TUI), which is currently in the concept repo [nhp_tag_runs_tui](https://github.com/The-Strategy-Unit/nhp_tag_runs_tui)).
 
 ## Where
 
@@ -29,7 +29,9 @@ You can update the relevant ATS table programmatically.
 You can find metadata for the specific run to be tagged and then add/update that entity (row) in the table, based on its unique `RowKey` value.
 Python is a better option for this because R's {AzurStor} package doesn't have methods for tables.
 
-It can also be done in the web interface or Microsoft Azure Storage Explorer, but this is prone to error.
+There are some functions you may find useful in [nhp_tag_runs_tui](https://github.com/The-Strategy-Unit/nhp_tag_runs_tui/blob/main/src/nhp_tag_runs_tui/table.py) for this task (access the table, fetch all scenarios, update an entity).
+
+You can also use the web interface or Microsoft Azure Storage Explorer to add entities to the table, but this is prone to error.
 
 ### Results files
 
