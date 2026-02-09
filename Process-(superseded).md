@@ -1,4 +1,9 @@
 > [!CAUTION]
+> This wiki is in development.
+> It's incomplete and content may change without notice.
+> Contact the Data Science team members named in the CODEOWNERS file for details.
+
+> [!CAUTION]
 > This guidance is being superseded but is being retained here for posterity.
 > It refers to a method of adding metadata directly to the zipped json files of results in the relevant Azure container.
 > We are moving towards a system that uses Azure Table Storage instead.
