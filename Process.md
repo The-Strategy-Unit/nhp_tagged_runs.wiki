@@ -9,6 +9,14 @@
 > We plan [to develop an Azure Table Storage table for _all_ model runs](https://github.com/The-Strategy-Unit/nhp_planning/issues/478), featuring columns that will flag run-stage and sites.
 > We also plan to add run-stage and site metadata to entities in that table through a terminal user interface (TUI), which is currently in the concept repo [nhp_tag_runs_tui](https://github.com/The-Strategy-Unit/nhp_tag_runs_tui)).
 
+## tl;dr
+
+If tagging is requested, you must do it three times (for now):
+
+1. Add a `run_stage` tag to `.../*.json.gz` (old-style results).
+2. Same for `.../params.json` (new style results).
+3. Add a new entity (row) to the tagged-runs-only table on Azure Table Storage.
+
 ## Where
 
 At time of writing, you'll need to tag runs in more than one location:
