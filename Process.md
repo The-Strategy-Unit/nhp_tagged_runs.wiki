@@ -45,7 +45,7 @@ You can update the relevant ATS table programmatically.
 You can find metadata for the specific run to be tagged and then add/update that entity (row) in the table, based on its unique `RowKey` value.
 Python is a better option for this because R's {AzurStor} package doesn't have methods for tables.
 
-There are some functions you may find useful in [nhp_tag_runs_tui](https://github.com/The-Strategy-Unit/nhp_tag_runs_tui/blob/main/src/nhp_tag_runs_tui/table.py) for this task (access the table, fetch all scenarios, update an entity).
+There are some functions you may find useful in [nhp_tag_runs_tui](https://github.com/The-Strategy-Unit/nhp_ats_tui/blob/main/src/nhp_ats_tui/table.py) for this task (access the table, fetch all scenarios, update an entity).
 
 You can also use the web interface or Microsoft Azure Storage Explorer to add entities to the table, but this is prone to error.
 
