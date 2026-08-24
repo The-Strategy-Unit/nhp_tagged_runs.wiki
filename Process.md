@@ -3,4 +3,4 @@
 > This page explains the latest process.
 > See the [Process (superseded)](https://github.com/The-Strategy-Unit/nhp_tagged_runs/wiki/Process-(superseded)) section for former.
 
-Use the terminal user interace (TUI) available from [nhp_ats_tui](https://github.com/The-Strategy-Unit/nhp_ats_tui) to add or edit run-stage values (`run_stage`) and site codes (`sites_ip`, `sites_op`, `sites_aae`) in the Azure Table Storage (ATS) lookup.
+Use the terminal user interface (TUI) available from [nhp_ats_tui](https://github.com/The-Strategy-Unit/nhp_ats_tui) to add or edit run-stage values (`run_stage`) and site codes (`sites_ip`, `sites_op`, `sites_aae`) in the Azure Table Storage (ATS) lookup.
