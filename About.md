@@ -16,6 +16,7 @@ This identifies a scenario whose results are to be used in a 'final' outputs rep
 
 > [!NOTE]
 > More tags may be added or retired in future and this wiki may not reflect the current state.
+> See [the interactive tagged-runs table](https://connect.strategyunitwm.nhs.uk/nhp/tagged_runs/) (requires permissions) for the existing labels.
 
 The main tags in use are:
 
