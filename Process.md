@@ -21,7 +21,7 @@ If required, however, it's possible to (carefully) add or amend values manually 
 
 # Refreshing the table
 
-Once the values have been updated in the ATS lookup you can go to Posit Connect and refresh the 'NHP model scenarios with a run stage' Quarto document (i.e. the deployment sourced from this repo, nhp_tagged_runs) so that the latest data is refreshed and displayed.
+Once the values have been updated in the ATS lookup you can go to Posit Connect and refresh the 'NHP model scenarios with a run stage' RMarkdown document (i.e. the deployment sourced from this repo, nhp_tagged_runs) so that the latest data is refreshed and displayed.
 Otherwise, the data will be updated on schedule overnight.
 
 This table can be a good way to check that the changes that you made are what you expected them to be.
