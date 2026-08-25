@@ -3,7 +3,23 @@
 > This page explains the latest process.
 > See the [Process (superseded)](https://github.com/The-Strategy-Unit/nhp_tagged_runs/wiki/Process-(superseded)) section for former.
 
-Use the terminal user interface (TUI) available from [nhp_ats_tui](https://github.com/The-Strategy-Unit/nhp_ats_tui) to add or edit run-stage values (`run_stage`) and site codes (`sites_ip`, `sites_op`, `sites_aae`) in the Azure Table Storage (ATS) lookup.
+## Requirements
 
-It's preferable to use the TUI to guide the edits and avoid unintentional changes to other properties.
-If required, however, it's possible to add or amend values manually through Microsoft Azure Storage Explorer or the Azure web interface.
+Typically, we receive a request in the inbox to 'tag a run'.
+The requestor should provide, at minimum, the NHP scheme code, scenario name and the creation-datetime of the run.
+
+Ideally they should also provide the sets of site codes to be used for each of the activity types (for each of A&E, inpatients and outpatients).
+If the scheme already has tagged runs, its likely that the same set of sites will be used again for the newly-tagged run, but it's worth checking with the requestor if in doubt.
+
+## Making changes
+
+Use the terminal user interface (TUI) available from [nhp_ats_tui](https://github.com/The-Strategy-Unit/nhp_ats_tui) to add or edit run-stage values (`run_stage`) and site codes (`sites_ip`, `sites_op`, `sites_aae`) in the Azure Table Storage (ATS) lookup.
+Read [the README in that repository](https://github.com/The-Strategy-Unit/nhp_ats_tui) for information on how to use it.
+
+It's preferable to use the TUI to guide the edits, validate input and avoid unintentional changes to other properties.
+If required, however, it's possible to (carefully) add or amend values manually through Microsoft Azure Storage Explorer or the Azure web interface.
+
+## Refreshing the table
+
+Once the values have been updated in the ATS lookup you can go to Posit Connect and refresh the 'NHP model scenarios with a run stage' Quarto document (i.e. the deployment sourced from this repo, nhp_tagged_runs) so that the latest data is refreshed and displayed.
+Otherwise, the data will be updated on schedule overnight.
