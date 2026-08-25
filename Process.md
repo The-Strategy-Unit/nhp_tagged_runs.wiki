@@ -11,6 +11,8 @@ The requestor should provide, at minimum, the NHP scheme code, scenario name and
 Ideally they should also provide the sets of site codes to be used for each of the activity types (for each of A&E, inpatients and outpatients).
 If the scheme already has tagged runs, its likely that the same set of sites will be used again for the newly-tagged run, but it's worth checking with the requestor if in doubt.
 
+You should turn the request into an issue in [the nhp_planning repo](https://github.com/The-Strategy-Unit/nhp_planning/issues) so it can be assigned and tracked and so we have a record of it having been completed.
+
 # Making changes
 
 Use the terminal user interface (TUI) available from [nhp_ats_tui](https://github.com/The-Strategy-Unit/nhp_ats_tui) to add or edit run-stage values (`run_stage`) and site codes (`sites_ip`, `sites_op`, `sites_aae`) in the Azure Table Storage (ATS) lookup.
