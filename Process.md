@@ -5,7 +5,7 @@
 
 # Requirements
 
-Typically, we receive a request in the inbox to 'tag a run'.
+Typically, we receive an internal request in the inbox to 'tag a run'.
 The requestor should provide, at minimum, the NHP scheme code, scenario name and the creation-datetime of the run.
 
 Ideally they should also provide the sets of site codes to be used for each of the activity types (for each of A&E, inpatients and outpatients).
