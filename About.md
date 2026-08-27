@@ -9,10 +9,14 @@ We label these special scenarios with a 'run stage' tag to flag them for use.
 
 This wiki contains information about these tags and how to perform the tagging process.
 
-# Tag set
+# Information we record
 
-Tags are in the format 'nhp_final_ndg2'.
-This identifies a scenario whose results are to be used in a 'final' outputs report, where the scheme selected non-demographic variant (NDG) 2 from the available parameters.
+For particular scenarios we record (a) a run-stage tag and (b) a list of desired site codes.
+
+## Run-stage
+
+Run-stage tags are in the format 'nhp_final_ndg2'.
+These identify a scenario whose results are to be used in a 'final' outputs report, where the scheme selected non-demographic variant (NDG) 2 from the available parameters.
 
 > [!NOTE]
 > More tags may be added or retired in future and this wiki may not reflect the current state.
@@ -40,14 +44,23 @@ Optional tags include:
 Every scheme should eventually have scenarios labelled with the main tags (or retired tags).
 Optional tags should be considered ephemeral and are mainly used for ad hoc work.
 
+## Sites
+
+For each scenario with a run-stage tag, we also record information about sites (hospitals, etc).
+For reporting purposes, NHP schemes can choose to filter their results on the basis of activity type (i.e. A&E, inpatients and outpatients).
+Each NHP scheme is represented by [an ODS code](https://www.odsdatasearchandexport.nhs.uk/), but the the scheme may not want to include all activity across every site in that given trust.
+
+>[!NOTE]
+>In earlier model versions, it isn't possible to filter A&E results by site.
+
 # Storage
 
 ## Location
 
-Currently, we store a lookup table of these tagged scenarios in [Azure Table Storage](https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview) (ATS).
+Currently, we store a lookup table of all scenarios in [Azure Table Storage](https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview) (ATS).
 There's one row ('entity' in ATS parlance) per tagged scenario.
-Columns contain some useful metadata, like scenario name, create datetime, the run stage and the path to where the results blobs can be downloaded from.
-It also has columns for site codes split by activity type, which is important for filtering results data when reporting.
+Columns ('properties') contain some useful metadata, like scenario name, create-datetime and the path to where the results blobs can be downloaded from.
+Of course, it also has the run-stage and site information for any tagged runs, as noted above.
 
 Originally, we tagged scenario results files directly in the Azure blob container.
 This was not optimal, given the chance for error and the need to tag multiple files, given we have older-style zipped results files _and_ newer-style results directories.
