@@ -51,7 +51,7 @@ For reporting purposes, NHP schemes can choose to filter their results on the ba
 Each NHP scheme is represented by [an ODS code](https://www.odsdatasearchandexport.nhs.uk/), but the the scheme may not want to include all activity across every site in that given trust.
 
 >[!NOTE]
->In earlier model versions, it isn't possible to filter A&E results by site.
+>It isn't possible to filter A&E results by site if the scenario was run on a [model version prior to v1.1](https://connect.strategyunitwm.nhs.uk/nhp/project_information/project_plan_and_summary/model_updates.html#site-level-information-now-available-for-ae).
 
 # Storage
 
