@@ -8,10 +8,10 @@
 Typically, we receive an internal request in the inbox to 'tag a run'.
 The requestor should provide, at minimum:
 
-1. The NHP **scheme code **(e.g. 'XYZ').
-2. The **scenario name **(e.g. 'scenario-a').
-3. The **creation-datetime **of the run, needed because scenario names are not unique (e.g. '2026-10-05 14:40')
-4. The sets of **site codes **to be used for each of the activity types (A&E, inpatients and outpatients) separately (e.g. 'XYZ01 for IP, XYZ01 and XYZ02 for OP and all sites for A&E').
+1. The NHP **scheme code** (e.g. 'XYZ').
+2. The **scenario name** (e.g. 'scenario-a').
+3. The **creation-datetime** of the run, needed because scenario names are not unique (e.g. '2026-10-05 14:40')
+4. The sets of **site codes** to be used for each of the activity types (A&E, inpatients and outpatients) separately (e.g. 'XYZ01 for IP, XYZ01 and XYZ02 for OP and all sites for A&E').
 If the scheme already has tagged runs, its likely that the same set of sites will be used again for the newly-tagged run, but it's worth checking with the requestor if in doubt.
 
 You should turn the request into an issue in [the nhp_planning repo](https://github.com/The-Strategy-Unit/nhp_planning/issues) so it can be assigned and tracked and so we have a record of it having been completed.
