@@ -35,3 +35,8 @@ Once the values have been updated in the ATS lookup you can go to Posit Connect 
 Otherwise, the data will be updated on schedule overnight.
 
 This table can be a good way to check that the changes that you made are what you expected them to be.
+
+You can visit the:
+
+* [content view](https://connect.strategyunitwm.nhs.uk/connect/#/apps/d4f15471-d2ef-45c2-b52f-40822e450d7e) of the app (has the 'refresh' button in the upper-right)
+* [standalone app](https://connect.strategyunitwm.nhs.uk/nhp/tagged_runs/) (for sharing with people who have permission to view it)
