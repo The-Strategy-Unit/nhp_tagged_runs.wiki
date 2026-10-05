@@ -11,12 +11,19 @@ This wiki contains information about these tags and how to perform the tagging p
 
 # Information we record
 
-For particular scenarios we record (a) a run-stage tag and (b) a list of desired site codes.
+For nominated scenarios we record:
 
-## Run-stage
+1. A run-stage tag.
+2. A set of desired site codes, split by activity type (inpatients, outpatients and A&E).
 
-Run-stage tags are in the format 'nhp_final_ndg2'.
-These identify a scenario whose results are to be used in a 'final' outputs report, where the scheme selected non-demographic variant (NDG) 2 from the available parameters.
+See below sections for information about these.
+
+## 1. Run-stage
+
+Run-stage labels ('tags') are strings in the form 'final_report_ndg2', 'validation_report_ndg2', etc.
+
+Typically the string contains information like the type of report (e.g. 'final', 'validation') and non-demographic growth (NDG) variant used in that scenario (e.g. 'ndg2' or 'ndg3').
+They are usually lowercase and use underscores instead of spaces.
 
 > [!NOTE]
 > More tags may be added or retired in future and this wiki may not reflect the current state.
@@ -44,11 +51,14 @@ Optional tags include:
 Every scheme should eventually have scenarios labelled with the main tags (or retired tags).
 Optional tags should be considered ephemeral and are mainly used for ad hoc work.
 
-## Sites
+## 2. Sites
 
-For each scenario with a run-stage tag, we also record information about sites (hospitals, etc).
-For reporting purposes, NHP schemes can choose to filter their results on the basis of activity type (i.e. A&E, inpatients and outpatients).
+For each scenario with a run-stage tag, we must also record information about the sites of interest (hospitals, etc) for that given scenario.
+
+This is because NHP schemes can choose to filter the results in their output reports on the basis of activity type (i.e. A&E, inpatients and outpatients).
 Each NHP scheme is represented by [an ODS code](https://www.odsdatasearchandexport.nhs.uk/), but the the scheme may not want to include all activity across every site in that given trust.
+
+These should be provided as a list of site codes (e.g. XYZ01, XYZ02), otherwise it should be confirmed if the scheme wants no filtering (i.e. keep results for all sites).
 
 >[!NOTE]
 >It isn't possible to filter A&E results by site if the scenario was run on a [model version prior to v1.1](https://connect.strategyunitwm.nhs.uk/nhp/project_information/project_plan_and_summary/model_updates.html#site-level-information-now-available-for-ae).
